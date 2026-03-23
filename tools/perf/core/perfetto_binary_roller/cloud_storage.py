@@ -15,7 +15,7 @@ INTERNAL_BUCKET = 'chrome-telemetry'
 
 
 def _RunCommand(args):
-  gsutil_command = 'gsutil'
+  gsutil_command = 'gcloud'
   pathenv = os.getenv('PATH')
   for path in pathenv.split(os.path.pathsep):
     gsutil_path = os.path.join(path, gsutil_command)
@@ -33,12 +33,12 @@ def _RunCommand(args):
 
 def Get(bucket, remote_path, local_path):
   url = 'gs://%s/%s' % (bucket, remote_path)
-  _RunCommand(['cp', url, local_path])
+  _RunCommand(['storage', 'cp', url, local_path])
 
 
 def Exists(bucket, remote_path):
   try:
-    _RunCommand(['ls', 'gs://%s/%s' % (bucket, remote_path)])
+    _RunCommand(['storage', 'ls', 'gs://%s/%s' % (bucket, remote_path)])
     return True
   except RuntimeError:
     return False
@@ -57,7 +57,7 @@ def ListFiles(bucket, path='', sort_by='name'):
   """
   bucket_prefix = 'gs://%s' % bucket
   full_path = '%s/%s' % (bucket_prefix, path)
-  stdout = _RunCommand(['ls', '-l', '-d', full_path])
+  stdout = _RunCommand(['storage', 'ls', '--long', full_path])
 
   # Filter out directories and the summary line.
   file_infos = [
@@ -95,9 +95,9 @@ def Insert(bucket, remote_path, local_path, publicly_readable):
     formats.
   """
   url = 'gs://%s/%s' % (bucket, remote_path)
-  command_and_args = ['cp']
+  command_and_args = ['storage', 'cp']
   if publicly_readable:
-    command_and_args += ['-a', 'public-read']
+    command_and_args += ['--predefined-acl', 'public-read']
   command_and_args += [local_path, url]
   _RunCommand(command_and_args)
 

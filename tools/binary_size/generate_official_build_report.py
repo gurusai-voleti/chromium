@@ -33,7 +33,7 @@ def _GenerateCanaryReportsJson(out, canary_milestone):
       for m in range(canary_milestone - 2, canary_milestone + 1)
   ]
 
-  cmd = [_GSUTIL, 'ls'] + path_globs
+  cmd = ['gcloud', 'storage', 'ls'] + path_globs
   logging.info('Listing reports with: %s', shlex.join(cmd))
   output = subprocess.check_output(cmd, encoding='utf8')
 
@@ -59,8 +59,8 @@ def _UploadCanaryReportsJson(canary_milestone):
     _GenerateCanaryReportsJson(f, canary_milestone)
     f.flush()
     cmd = [
-        _GSUTIL, '--', '-h', 'Cache-Control:no-cache', 'cp', '-a',
-        'public-read', f.name, _REPORTS_JSON_GS_URL
+        'gcloud', 'storage', 'cp', '--cache-control=no-cache',
+        '--predefined-acl=public-read', f.name, _REPORTS_JSON_GS_URL
     ]
     logging.info(' '.join(cmd))
     subprocess.check_call(cmd)
@@ -73,7 +73,7 @@ def _UploadSizeFile(size_path, version, arch):
   dst_url = os.path.join(_REPORTS_GS_URL, version, arch,
                          report_basename + '.size')
 
-  cmd = [_GSUTIL, 'cp', size_path, dst_url]
+  cmd = ['gcloud', 'storage', 'cp', size_path, dst_url]
   logging.info(' '.join(cmd))
   subprocess.check_call(cmd)
 
