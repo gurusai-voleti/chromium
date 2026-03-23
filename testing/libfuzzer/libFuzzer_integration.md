@@ -38,7 +38,7 @@ web interface or by using `gsutil` tool (the latter is easier for downloading):
 
 ```bash
 mkdir local_corpus_dir
-gsutil -m cp -r gs://clusterfuzz-corpus/libfuzzer/<fuzz_target> local_corpus_dir
+gcloud storage cp --recursive gs://clusterfuzz-corpus/libfuzzer/<fuzz_target> local_corpus_dir
 ```
 
 [Buildbot]: https://ci.chromium.org/p/chromium/g/chromium.fuzz/builders

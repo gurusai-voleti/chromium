@@ -9,11 +9,11 @@ import subprocess
 import tempfile
 
 
-GSUTIL_BIN = 'gsutil'
+GCLOUD_BIN = 'gcloud'
 
 
 def Copy(source_path, dest_path):
-  subprocess.check_call([GSUTIL_BIN, 'cp', source_path, dest_path])
+  subprocess.check_call([GCLOUD_BIN, 'storage', 'cp', source_path, dest_path])
 
 
 @contextlib.contextmanager

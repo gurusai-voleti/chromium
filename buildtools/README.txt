@@ -20,6 +20,7 @@ There is a checked-in version of gsutil as part of depot_tools.
 
 To initialize gsutil's credentials:
 
+  # gsutil command 'config' has no equivalent in gcloud storage. Functionality is split between 'gcloud config' or 'gcloud auth'.
   python ~/depot_tools/third_party/gsutil/gsutil config
 
   That will give a URL which you should log into with your web browser.
