@@ -48,7 +48,7 @@ class TestProcessCrashreports(unittest.TestCase):
 
       process_crashreports.main()
 
-      # We verify that exactly one command was run (gsutil), which also
+      # We verify that exactly one command was run (gcloud storage), which also
       # implicitly verifies that siso fetch was NOT called.
       self.assertEqual(mock_check_call.call_count, 1)
 
@@ -57,11 +57,9 @@ class TestProcessCrashreports(unittest.TestCase):
                        'test-bot-main-c2d3e4.tgz' %
                        (now.year, now.month, now.day))
 
-      # Verify the gsutil command fully
-      mock_check_call.assert_called_once_with([
-          sys.executable, process_crashreports.GSUTIL, '-q', 'cp', ANY,
-          expected_dest
-      ])
+      # Verify the gcloud storage command fully
+      mock_check_call.assert_called_once_with(
+          ['gcloud', 'storage', 'cp', ANY, expected_dest])
 
       # Verify files were deleted
       self.assertFalse(os.path.exists(self.crash_sh))
@@ -85,7 +83,7 @@ class TestProcessCrashreports(unittest.TestCase):
 
       process_crashreports.main()
 
-      # Verify siso fetch and gsutil were called
+      # Verify siso fetch and gcloud storage were called
       self.assertEqual(mock_check_call.call_count, 2)
 
       now = datetime.datetime.now()
@@ -100,11 +98,9 @@ class TestProcessCrashreports(unittest.TestCase):
           'out/clang-crashreports/'
       ])
 
-      # Verify exact gsutil command
-      mock_check_call.assert_any_call([
-          sys.executable, process_crashreports.GSUTIL, '-q', 'cp', ANY,
-          expected_dest
-      ])
+      # Verify exact gcloud storage command
+      mock_check_call.assert_any_call(
+          ['gcloud', 'storage', 'cp', ANY, expected_dest])
 
       # Verify files were deleted
       self.assertFalse(os.path.exists(self.crash_sh))

@@ -195,7 +195,7 @@ seed corpus to the Chromium repository is the preferred way.
 You can do the same thing by using the [gsutil] command line tool:
 
 ```bash
-gsutil -m rsync <path_to_corpus> gs://clusterfuzz-corpus/libfuzzer/<my_fuzzer>
+gcloud storage rsync <path_to_corpus> gs://clusterfuzz-corpus/libfuzzer/<my_fuzzer>
 ```
 
 *** note
